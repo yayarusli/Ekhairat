@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Expenses Overview')
+@section('title', 'Laporan Transaksi')
 
 @section('content')
 <!DOCTYPE html>
@@ -8,8 +8,40 @@
 <head>
     <meta charset="UTF-8">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .transaction-table th {
+            background-color: #f8fafc;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #374151;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .transaction-table td {
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .transaction-table tr:hover {
+            background-color: #f9fafb;
+        }
+        .amount-positive {
+            color: #10b981;
+            font-weight: 600;
+        }
+        .amount-negative {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        .filter-active {
+            background-color: #3b82f6;
+            color: white;
+        }
+    </style>
 </head>
 
 <body class="bg-gray-50">
@@ -17,216 +49,361 @@
         <!-- Header -->
         <div class="flex justify-between items-center mb-8">
             <div>
-                <h1 class="text-3xl font-bold text-gray-800">Expenses Overview</h1>
-                <p class="text-gray-600 mt-2">Laporan Perbelanjaan Masjid & Khairat</p>
+                <h1 class="text-3xl font-bold text-gray-800">Laporan Transaksi Khairat</h1>
+                <p class="text-gray-600 mt-2">Rekod Terperinci Semua Transaksi Masuk & Keluar</p>
             </div>
-
-            <select id="monthSelect" class="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:ring-2 focus:ring-indigo-500 bg-white">
-                <option value="January">January</option>
-                <option value="February">February</option>
-                <option value="March">March</option>
-                <option value="April">April</option>
-                <option value="May">May</option>
-                <option value="June">June</option>
-                <option value="July">July</option>
-                <option value="August">August</option>
-                <option value="September">September</option>
-                <option value="October" selected>October</option>
-                <option value="November">November</option>
-                <option value="December">December</option>
-            </select>
         </div>
 
-        <!-- Main Grid -->
-        <div class="grid grid-cols-3 gap-8">
-            <!-- Left Column - Doughnut Chart & Legend -->
-            <div class="col-span-1">
-                <div class="bg-white rounded-2xl shadow-md p-6">
-                    <!-- Doughnut Chart -->
-                    <div class="flex justify-center mb-6">
-                        <div class="relative">
-                            <canvas id="expenseChart" width="280" height="280"></canvas>
-                        </div>
+        <!-- Filters -->
+        <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+            <div class="flex flex-wrap gap-4 items-center">
+                <!-- Date Range -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tarikh</label>
+                    <div class="flex gap-2">
+                        <input type="date" id="startDate" class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                        <span class="self-center text-gray-500">hingga</span>
+                        <input type="date" id="endDate" class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
                     </div>
+                </div>
 
-                    <!-- Legend -->
-                    <div id="chartLegend" class="space-y-3">
-                        <!-- Legend items will be generated here -->
+                <!-- Transaction Type -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Jenis Transaksi</label>
+                    <select id="typeFilter" class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                        <option value="all">Semua</option>
+                        <option value="income">Duit Masuk</option>
+                        <option value="expense">Duit Keluar</option>
+                    </select>
+                </div>
+
+                <!-- Quick Date Filters -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Cepat</label>
+                    <div class="flex gap-2">
+                        <button onclick="setDateRange('today')" class="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">Hari Ini</button>
+                        <button onclick="setDateRange('week')" class="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">Minggu Ini</button>
+                        <button onclick="setDateRange('month')" class="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">Bulan Ini</button>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="ml-auto">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Cari</label>
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Nama / No Rujukan..." 
+                               class="border border-gray-300 rounded-lg pl-10 pr-4 py-2 text-sm w-64">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Right Column - Transactions -->
-            <div class="col-span-2">
-                <div class="bg-white rounded-2xl shadow-md p-6">
-                    <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-xl font-semibold text-gray-800">Rekod Transaksi</h3>
-                        
-                    </div>
-
-                    <!-- Transactions List -->
-                    <div id="transactionsList" class="space-y-4">
-                        <!-- Transactions will be generated here -->
-                    </div>
+        <!-- Transactions Table -->
+        <div class="bg-white rounded-2xl shadow-md p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold text-gray-800">Senarai Transaksi</h3>
+                <div class="text-sm text-gray-500">
+                    <span id="transactionCount">0</span> transaksi ditemui
                 </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>Tarikh & Masa</th>
+                            <th>Penerangan</th>
+                            <th>No Rujukan</th>
+                            <th>Nama Pembayar/Penerima</th>
+                            <th>Jenis</th>
+                            <th class="text-right">Amaun (RM)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTable">
+                        <!-- Transactions will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="text-center py-8">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div>
+                <p class="text-gray-500 mt-2">Memuatkan transaksi...</p>
+            </div>
+
+            <!-- No Results -->
+            <div id="noResults" class="text-center py-8 hidden">
+                <i class="fas fa-search text-gray-300 text-4xl mb-3"></i>
+                <p class="text-gray-500">Tiada transaksi ditemui</p>
             </div>
         </div>
     </div>
 
-   <script>
-const expensesData = {
-    "January": {
-        total: 1980.75,
-        categories: [
-            { name: "Tuntutan Khairat", amount: 480, color: "#6366f1", icon: "fa-hand-holding-heart" },
-            { name: "Program Masjid", amount: 600, color: "#ec4899", icon: "fa-mosque" },
-            { name: "Penyelenggaraan", amount: 320, color: "#f59e0b", icon: "fa-tools" },
-            { name: "Bil Utiliti", amount: 420, color: "#10b981", icon: "fa-bolt" },
-            { name: "Sumbangan Asnaf", amount: 160, color: "#3b82f6", icon: "fa-hands-helping" },
-        ],
-        transactions: [
-            { id: 1, description: "Derma Umum", amount: 200, category: "Sumbangan Asnaf", date: "2 Jan 2025", type: "income" },
-            { id: 2, description: "Khairat Kematian - Ahmad", amount: 200, category: "Tuntutan Khairat", date: "15 Jan 2025", type: "expense" },
-            { id: 3, description: "Program Maulidur Rasul", amount: 350, category: "Program Masjid", date: "10 Jan 2025", type: "expense" },
-            { id: 4, description: "Bil Elektrik", amount: 220, category: "Bil Utiliti", date: "5 Jan 2025", type: "expense" },
-        ]
-    },
-    "October": {
-        total: 2340.50,
-        categories: [
-            { name: "Tuntutan Khairat", amount: 600, color: "#6366f1", icon: "fa-hand-holding-heart" },
-            { name: "Program Masjid", amount: 720, color: "#ec4899", icon: "fa-mosque" },
-            { name: "Penyelenggaraan", amount: 300, color: "#f59e0b", icon: "fa-tools" },
-            { name: "Bil Utiliti", amount: 520, color: "#10b981", icon: "fa-bolt" },
-            { name: "Sumbangan Asnaf", amount: 200, color: "#3b82f6", icon: "fa-hands-helping" },
-        ],
-        transactions: [
-            { id: 1, description: "Khairat Kematian - Ali", amount: 300, category: "Tuntutan Khairat", date: "20 Oct 2025", type: "expense" },
-            { id: 2, description: "Derma Umum", amount: 250, category: "Sumbangan Asnaf", date: "18 Oct 2025", type: "income" },
-            { id: 3, description: "Program Hari Raya", amount: 400, category: "Program Masjid", date: "15 Oct 2025", type: "expense" },
-            { id: 4, description: "Pembaikan Tandas", amount: 150, category: "Penyelenggaraan", date: "12 Oct 2025", type: "expense" },
-            { id: 5, description: "Bil Elektrik & Internet", amount: 260, category: "Bil Utiliti", date: "10 Oct 2025", type: "expense" },
-            { id: 6, description: "Sumbangan Luar", amount: 500, category: "Sumbangan Asnaf", date: "8 Oct 2025", type: "income" },
-            { id: 7, description: "Pembelian Peralatan Solat", amount: 320, category: "Program Masjid", date: "3 Oct 2025", type: "expense" },
-        ]
-    }
-};
+    <script>
+        // Sample transaction data
+        const transactionsData = [
+            {
+                id: 'TRX001',
+                date: '2025-01-15',
+                time: '14:30:25',
+                description: 'Bayaran Yuran Bulanan',
+                reference: 'YUR25011501',
+                name: 'Ahmad Bin Ismail',
+                type: 'income',
+                amount: 50.00,
+                bank: 'Maybank',
+                status: 'completed'
+            },
+            {
+                id: 'TRX002',
+                date: '2025-01-15',
+                time: '11:15:42',
+                description: 'Tuntutan Kematian',
+                reference: 'TKM25011501',
+                name: 'Waris Ali Bin Hassan',
+                type: 'expense',
+                amount: 2000.00,
+                bank: 'CIMB',
+                status: 'completed'
+            },
+            {
+                id: 'TRX003',
+                date: '2025-01-14',
+                time: '09:45:18',
+                description: 'Bayaran Yuran Bulanan',
+                reference: 'YUR25011401',
+                name: 'Siti Nurhaliza Binti Ahmad',
+                type: 'income',
+                amount: 50.00,
+                bank: 'Bank Islam',
+                status: 'completed'
+            },
+            {
+                id: 'TRX004',
+                date: '2025-01-13',
+                time: '16:20:33',
+                description: 'Tuntutan Perubatan',
+                reference: 'TPR25011301',
+                name: 'Muthu A/L Krishnan',
+                type: 'expense',
+                amount: 1500.00,
+                bank: 'Public Bank',
+                status: 'completed'
+            },
+            {
+                id: 'TRX005',
+                date: '2025-01-12',
+                time: '10:05:57',
+                description: 'Derma Khas',
+                reference: 'DMK25011201',
+                name: 'Tan Sri Dr. Lim',
+                type: 'income',
+                amount: 5000.00,
+                bank: 'Hong Leong',
+                status: 'completed'
+            },
+            {
+                id: 'TRX006',
+                date: '2025-01-11',
+                time: '15:40:12',
+                description: 'Tuntutan Pendidikan',
+                reference: 'TPD25011101',
+                name: 'Sarah Binti Abdullah',
+                type: 'expense',
+                amount: 800.00,
+                bank: 'RHB',
+                status: 'completed'
+            },
+            {
+                id: 'TRX007',
+                date: '2025-01-10',
+                time: '08:55:29',
+                description: 'Bayaran Yuran Bulanan',
+                reference: 'YUR25011001',
+                name: 'Mohd Rizal Bin Kamal',
+                type: 'income',
+                amount: 50.00,
+                bank: 'Maybank',
+                status: 'completed'
+            },
+            {
+                id: 'TRX008',
+                date: '2025-01-09',
+                time: '13:25:44',
+                description: 'Tuntutan Kematian',
+                reference: 'TKM25010901',
+                name: 'Waris Lim Ah Chong',
+                type: 'expense',
+                amount: 2000.00,
+                bank: 'OCBC',
+                status: 'completed'
+            }
+        ];
 
-const ctx = document.getElementById('expenseChart').getContext('2d');
-let expenseChart;
+        function formatCurrency(amount) {
+            return 'RM ' + amount.toFixed(2);
+        }
 
-// Center Text Plugin
-const centerTextPlugin = {
-    id: 'centerText',
-    beforeDraw(chart) {
-        const { width, height, ctx } = chart;
-        const total = chart.config.data.datasets[0].data.reduce((a, b) => a + b, 0);
-        const month = document.getElementById('monthSelect').value;
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ms-MY', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
 
-        ctx.save();
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.font = 'bold 22px sans-serif';
-        ctx.fillStyle = '#111827';
-        ctx.fillText('RM ' + total.toFixed(2), width / 2, height / 2 - 15);
+        function formatTime(timeString) {
+            return timeString;
+        }
 
-        ctx.font = '14px sans-serif';
-        ctx.fillStyle = '#6b7280';
-        ctx.fillText(month + ' 2025', width / 2, height / 2 + 15);
-        ctx.restore();
-    }
-};
+        function renderTransactions(transactions) {
+            const tableBody = document.getElementById('transactionsTable');
+            const loadingState = document.getElementById('loadingState');
+            const noResults = document.getElementById('noResults');
+            const transactionCount = document.getElementById('transactionCount');
+            
+            loadingState.classList.add('hidden');
+            
+            if (transactions.length === 0) {
+                noResults.classList.remove('hidden');
+                tableBody.innerHTML = '';
+                transactionCount.textContent = '0';
+                return;
+            }
+            
+            noResults.classList.add('hidden');
+            transactionCount.textContent = transactions.length;
 
-function updateChartAndList(month) {
-    const data = expensesData[month];
-    if (!data) return;
+            let totalIncome = 0;
+            let totalExpense = 0;
 
-    // Chart
-    const labels = data.categories.map(c => c.name);
-    const values = data.categories.map(c => c.amount);
-    const colors = data.categories.map(c => c.color);
+            tableBody.innerHTML = transactions.map(transaction => {
+                if (transaction.type === 'income') {
+                    totalIncome += transaction.amount;
+                } else {
+                    totalExpense += transaction.amount;
+                }
 
-    if (expenseChart) expenseChart.destroy();
+                const amountClass = transaction.type === 'income' ? 'amount-positive' : 'amount-negative';
+                const amountPrefix = transaction.type === 'income' ? '+' : '-';
+                const typeText = transaction.type === 'income' ? 'Duit Masuk' : 'Duit Keluar';
+                const typeColor = transaction.type === 'income' ? 'text-green-600 bg-green-50' : 'text-red-600 bg-red-50';
 
-    expenseChart = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-            labels: labels,
-            datasets: [{
-                data: values,
-                backgroundColor: colors,
-                borderWidth: 0,
-            }]
-        },
-        options: {
-            plugins: { legend: { display: false } },
-            cutout: '68%',
-        },
-        plugins: [centerTextPlugin]
-    });
+                return `
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td>
+                            <div class="font-medium text-gray-900">${formatDate(transaction.date)}</div>
+                            <div class="text-sm text-gray-500">${formatTime(transaction.time)}</div>
+                        </td>
+                        <td>
+                            <div class="font-medium text-gray-900">${transaction.description}</div>
+                            <div class="text-sm text-gray-500">${transaction.bank}</div>
+                        </td>
+                        <td>
+                            <div class="font-mono text-sm text-gray-600">${transaction.reference}</div>
+                        </td>
+                        <td>
+                            <div class="font-medium text-gray-900">${transaction.name}</div>
+                        </td>
+                        <td>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${typeColor}">
+                                ${typeText}
+                            </span>
+                        </td>
+                        <td class="text-right">
+                            <span class="${amountClass} font-mono">
+                                ${amountPrefix} ${transaction.amount.toFixed(2)}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
 
-    // Legend
-    const legend = document.getElementById('chartLegend');
-    legend.innerHTML = "";
-    const total = data.total;
+            // Update summary cards
+            document.getElementById('totalIncome').textContent = formatCurrency(totalIncome);
+            document.getElementById('totalExpense').textContent = formatCurrency(totalExpense);
+            document.getElementById('currentBalance').textContent = formatCurrency(totalIncome - totalExpense);
+        }
 
-    data.categories.forEach(c => {
-        const percent = ((c.amount / total) * 100).toFixed(1);
-        const legendItem = document.createElement('div');
-        legendItem.className = "flex items-center justify-between p-3 bg-gray-50 rounded-lg";
-        legendItem.innerHTML = `
-            <div class="flex items-center space-x-3">
-                <div class="w-3 h-3 rounded-full" style="background-color:${c.color}"></div>
-                <span class="text-sm font-medium text-gray-700">${c.name}</span>
-            </div>
-            <div class="text-right">
-                <p class="text-sm font-semibold text-gray-800">RM ${c.amount.toFixed(2)}</p>
-                <p class="text-xs text-gray-500">${percent}%</p>
-            </div>
-        `;
-        legend.appendChild(legendItem);
-    });
+        function filterTransactions() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const typeFilter = document.getElementById('typeFilter').value;
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
 
-    // Transactions
-    const transactionsList = document.getElementById('transactionsList');
-    transactionsList.innerHTML = "";
+            let filtered = transactionsData;
 
-    data.transactions.forEach(t => {
-        const category = data.categories.find(c => c.name === t.category);
-        const color = t.type === 'income' ? 'text-green-600' : 'text-red-600';
-        const sign = t.type === 'income' ? '+' : '-';
+            // Date filter
+            if (startDate) {
+                filtered = filtered.filter(t => t.date >= startDate);
+            }
+            if (endDate) {
+                filtered = filtered.filter(t => t.date <= endDate);
+            }
 
-        const transactionItem = document.createElement('div');
-        transactionItem.className = "flex items-center justify-between p-4 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors";
+            // Type filter
+            if (typeFilter !== 'all') {
+                filtered = filtered.filter(t => t.type === typeFilter);
+            }
 
-        transactionItem.innerHTML = `
-            <div class="flex items-center space-x-4">
-                <div class="w-10 h-10 flex items-center justify-center rounded-lg" style="background-color:${category?.color || '#ccc'}20">
-                    <i class="fa-solid ${category?.icon || 'fa-circle'} text-sm" style="color:${category?.color || '#ccc'}"></i>
-                </div>
-                <div>
-                    <p class="font-medium text-gray-800">${t.description}</p>
-                    <p class="text-xs text-gray-500">${t.date}</p>
-                    <p class="text-xs text-gray-400">${t.category}</p>
-                </div>
-            </div>
-            <div class="text-right">
-                <p class="font-semibold ${color}">${sign} RM ${t.amount.toFixed(2)}</p>
-            </div>
-        `;
-        transactionsList.appendChild(transactionItem);
-    });
-}
+            // Search filter
+            if (searchTerm) {
+                filtered = filtered.filter(t => 
+                    t.name.toLowerCase().includes(searchTerm) ||
+                    t.reference.toLowerCase().includes(searchTerm) ||
+                    t.description.toLowerCase().includes(searchTerm)
+                );
+            }
 
-document.getElementById('monthSelect').addEventListener('change', (e) => {
-    updateChartAndList(e.target.value);
-});
+            // Sort by date (newest first)
+            filtered.sort((a, b) => new Date(b.date + ' ' + b.time) - new Date(a.date + ' ' + a.time));
 
-// Init
-updateChartAndList('October');
-</script>
+            renderTransactions(filtered);
+        }
 
+        function setDateRange(range) {
+            const today = new Date();
+            let startDate, endDate;
 
+            switch (range) {
+                case 'today':
+                    startDate = today.toISOString().split('T')[0];
+                    endDate = startDate;
+                    break;
+                case 'week':
+                    startDate = new Date(today.setDate(today.getDate() - 7)).toISOString().split('T')[0];
+                    endDate = new Date().toISOString().split('T')[0];
+                    break;
+                case 'month':
+                    startDate = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().split('T')[0];
+                    endDate = new Date().toISOString().split('T')[0];
+                    break;
+            }
+
+            document.getElementById('startDate').value = startDate;
+            document.getElementById('endDate').value = endDate;
+            filterTransactions();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default date range to current month
+            setDateRange('month');
+            
+            // Add event listeners
+            document.getElementById('startDate').addEventListener('change', filterTransactions);
+            document.getElementById('endDate').addEventListener('change', filterTransactions);
+            document.getElementById('typeFilter').addEventListener('change', filterTransactions);
+            document.getElementById('searchInput').addEventListener('input', filterTransactions);
+
+            // Simulate loading
+            setTimeout(() => {
+                filterTransactions();
+            }, 1000);
+        });
+    </script>
 </body>
 </html>
 @endsection

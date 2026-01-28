@@ -3,222 +3,139 @@
 @section('title', 'Dashboard - e-Khairat')
 
 @section('content')
-<div class="bg-gradient-to-br from-white to-gray-50 min-h-screen font-sans">
-    <div class="container mx-auto px-4 py-8 max-w-7xl">
-        <!-- Header -->
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
-            <div>
-                <h1 class="text-3xl font-bold text-gray-900">Dashboard AJK e-Khairat</h1>
-                <p class="text-gray-600 mt-2">Sistem Pengurusan Khairat Berpusat</p>
+
+{{-- Flash message yang ringkas --}}
+<div class="container mx-auto px-6 mt-6 max-w-7xl">
+    @if(session('success'))
+        <div class="bg-emerald-500 text-white px-6 py-3 rounded-lg shadow-sm mb-4 text-sm font-medium">
+            <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
+        </div>
+    @endif
+</div>
+
+<div class="min-h-screen bg-gray-50 font-sans pb-12">
+    <div class="container mx-auto px-6 py-5 max-w-7xl">
+        
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-2xl font-bold text-gray-800 tracking-tight">Ringkasan Sistem</h1>
+            <a href="/pic/IDlist" class="flex items-center gap-2 bg-white px-4 py-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition shadow-sm">
+                <i class="fas fa-users-cog text-gray-400"></i>
+                <span class="text-sm font-semibold">Pengurusan AJK</span>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            
+            <div class="bg-slate-700 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10">
+                    <p class="text-slate-300 text-xs font-bold uppercase tracking-widest mb-1">Jumlah Ahli</p>
+                    <h3 class="text-4xl font-bold">{{ $jumlahAhli ?? 0 }}</h3>
+                    <div class="flex gap-4 mt-4 text-xs font-medium opacity-90">
+                        <span><i class="fas fa-male mr-1 text-blue-300"></i> {{ $jumlahLelaki ?? 0 }} Lelaki</span>
+                        <span><i class="fas fa-female mr-1 text-pink-300"></i> {{ $jumlahPerempuan ?? 0 }} Wanita</span>
+                    </div>
+                </div>
+                <i class="fas fa-users absolute -bottom-4 -right-2 text-8xl opacity-10 rotate-12"></i>
+                <a href="/senaraiahli" class="block mt-6 text-xs font-bold text-slate-300 hover:text-white transition uppercase tracking-tighter">
+                    Lihat Senarai <i class="fas fa-arrow-right ml-1"></i>
+                </a>
             </div>
-            <div class="flex items-center space-x-4 mt-4 md:mt-0">
-                <div class="relative">
-                    <div class="w-3 h-3 bg-green-500 rounded-full absolute -top-1 -right-1 ring-2 ring-white z-10"></div>
-                    <a href="/pic/IDlist" class="w-12 h-12 bg-gradient-to-r from-gray-500 to-gray-600 rounded-full flex items-center justify-center text-white font-semibold shadow-lg hover:opacity-90 hover:scale-105 transition transform cursor-pointer">
-                        <i class="fas fa-users"></i>
+
+            <div class="bg-[#F9D949] rounded-2xl p-6 text-[#443C20] shadow-lg relative overflow-hidden">
+                <div class="relative z-10">
+                    <p class="text-[#86762E] text-xs font-bold uppercase tracking-widest mb-1">Dana Terkumpul</p>
+                    <h3 class="text-4xl font-bold">RM 0</h3>
+                    <p class="text-[#86762E] text-[10px] mt-4 font-bold uppercase tracking-tight">Kutipan Tahun 2024</p>
+                </div>
+                <i class="fas fa-chart-line absolute -bottom-4 -right-2 text-8xl opacity-20 rotate-12"></i>
+                <a href="/finance" class="block mt-6 text-xs font-bold text-[#86762E] hover:text-[#443C20] transition uppercase tracking-tighter">
+                    Laporan Kewangan <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+
+            <div class="bg-emerald-600 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10">
+                    <p class="text-emerald-100 text-xs font-bold uppercase tracking-widest mb-1">Tuntutan Pending</p>
+                    <h3 class="text-4xl font-bold">{{ $jumlahTuntutanPending }}</h3>
+                    <p class="text-emerald-100 text-xs mt-4 font-medium italic">Perlu kelulusan segera</p>
+                </div>
+                <i class="fas fa-hand-holding-heart absolute -bottom-4 -right-2 text-8xl opacity-10 rotate-12"></i>
+                <a href="/ajk/tuntutan" class="block mt-6 text-xs font-bold text-emerald-100 hover:text-white transition uppercase tracking-tighter">
+                    Semak Sekarang <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+            <div class="lg:col-span-2 bg-white rounded-3xl border border-gray-100 p-8 shadow-sm">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-xl font-extrabold text-gray-800 tracking-tight">Tindakan Pantas</h2>
+                    <div class="flex space-x-1">
+                        <div class="h-1.5 w-1.5 bg-gray-200 rounded-full"></div>
+                        <div class="h-1.5 w-6 bg-gray-200 rounded-full"></div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-5">
+                    <a href="/register" class="group flex flex-col items-center justify-center p-8 rounded-2xl bg-slate-100 hover:bg-slate-700 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-90 transition-transform duration-300">
+                            <i class="fas fa-user-plus text-slate-600 text-xl"></i>
+                        </div>
+                        <span class="text-sm font-black text-slate-700 group-hover:text-white tracking-wide transition-colors">Tambah Ahli</span>
+                    </a>
+
+                    <a href="/ajk/profile" class="group flex flex-col items-center justify-center p-8 rounded-2xl bg-[#FEF3C7] hover:bg-[#F9D949] transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-90 transition-transform duration-300">
+                            <i class="fas fa-mosque text-amber-600 text-xl"></i>
+                        </div>
+                        <span class="text-sm font-black text-amber-900 tracking-wide transition-colors">Profil Surau</span>
+                    </a>
+
+                    <a href="/yuran" class="group flex flex-col items-center justify-center p-8 rounded-2xl bg-emerald-50 hover:bg-emerald-600 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-90 transition-transform duration-300">
+                            <i class="fas fa-money-bill-wave text-emerald-600 text-xl"></i>
+                        </div>
+                        <span class="text-sm font-black text-emerald-900 group-hover:text-white tracking-wide transition-colors">Kutipan</span>
+                    </a>
+
+                    <a href="/report" class="group flex flex-col items-center justify-center p-8 rounded-2xl bg-blue-50 hover:bg-blue-600 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-90 transition-transform duration-300">
+                            <i class="fas fa-chart-bar text-blue-600 text-xl"></i>
+                        </div>
+                        <span class="text-sm font-black text-blue-900 group-hover:text-white tracking-wide transition-colors">Laporan</span>
                     </a>
                 </div>
             </div>
-        </div>
 
-        <!-- Stats Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <!-- Total Members -->
-            <a href="/senaraiahli" class="block">
-                <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 hover:shadow-md transition-all duration-300 cursor-pointer">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-gray-500 text-sm font-medium">Jumlah Ahli</p>
-                            <h3 class="text-3xl font-bold text-gray-900 mt-2">1,247</h3>
-                            <div class="flex items-center mt-3 space-x-4 text-sm">
-                                <span class="text-blue-600 font-medium">
-                                    <i class="fas fa-male mr-1"></i> 689 Lelaki
-                                </span>
-                                <span class="text-pink-600 font-medium">
-                                    <i class="fas fa-female mr-1"></i> 558 Perempuan
-                                </span>
+            <div class="bg-white rounded-2xl border border-gray-100 p-8 shadow-sm flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-gray-800 mb-6">Notifikasi</h2>
+                    <div class="space-y-5">
+                        <div class="flex gap-3">
+                            <span class="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></span>
+                            <div>
+                                <p class="text-sm font-bold text-gray-800">Tuntutan Baru</p>
+                                <p class="text-xs text-gray-500 leading-tight">Ahmad Abdullah telah menghantar borang tuntutan.</p>
                             </div>
                         </div>
-                        <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center">
-                            <i class="fas fa-users text-amber-500 text-xl"></i>
+                        <div class="flex gap-3">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></span>
+                            <div>
+                                <p class="text-sm font-bold text-gray-800">Yuran Diterima</p>
+                                <p class="text-xs text-gray-500 leading-tight">Kutipan sebanyak RM500 disahkan hari ini.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </a>
-
-            <!-- Monthly Collection -->
-            <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 hover:shadow-md transition-all duration-300">
-                <div class="flex justify-between items-start">
-                    <div>
-                        <p class="text-gray-500 text-sm font-medium">Kutipan Bulan Ini</p>
-                        <h3 class="text-3xl font-bold text-gray-900 mt-2">RM 8,450</h3>
-                        <div class="flex items-center mt-3">
-                            <span class="text-green-500 text-sm font-medium flex items-center">
-                                <i class="fas fa-arrow-up mr-1 text-xs"></i>
-                                15% peningkatan
-                            </span>
-                        </div>
-                    </div>
-                    <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-wallet text-emerald-500 text-xl"></i>
-                    </div>
-                </div>
+                
+                <button class="w-full mt-8 py-2 bg-gray-50 text-gray-500 text-xs font-bold rounded-lg hover:bg-gray-100 transition uppercase tracking-wider">
+                    LIHAT SEMUA
+                </button>
             </div>
 
-            <!-- Annual Collection -->
-            <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 hover:shadow-md transition-all duration-300">
-                <div class="flex justify-between items-start">
-                    <div>
-                        <p class="text-gray-500 text-sm font-medium">Kutipan Tahunan</p>
-                        <h3 class="text-3xl font-bold text-gray-900 mt-2">RM 98,760</h3>
-                        <div class="flex items-center mt-3">
-                            <span class="text-green-500 text-sm font-medium flex items-center">
-                                <i class="fas fa-arrow-up mr-1 text-xs"></i>
-                                22% peningkatan
-                            </span>
-                        </div>
-                    </div>
-                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-chart-line text-blue-500 text-xl"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Infaq & Others -->
-            <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 hover:shadow-md transition-all duration-300">
-                <div class="flex justify-between items-start">
-                    <div>
-                        <p class="text-gray-500 text-sm font-medium">Infaq & Sumbangan</p>
-                        <h3 class="text-3xl font-bold text-gray-900 mt-2">RM 12,340</h3>
-                        <div class="flex items-center mt-3">
-                            <span class="text-green-500 text-sm font-medium flex items-center">
-                                <i class="fas fa-arrow-up mr-1 text-xs"></i>
-                                8% peningkatan
-                            </span>
-                        </div>
-                    </div>
-                    <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-hands-helping text-amber-500 text-xl"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-  <div class="grid grid-cols-1 xl:grid-cols-3 gap-8 mb-8">
-    
-    <!-- Fast Action - Full width on mobile, 2/3 on desktop -->
-    <div class="xl:col-span-2">
-        <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 h-full">
-            <div class="flex justify-between items-center mb-6">
-                <h2 class="text-xl font-semibold text-gray-900">Tindakan Pantas</h2>
-                <span class="text-sm text-gray-500">Akses cepat ke fungsi utama</span>
-            </div>
-            <div class=" grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-                <!-- Tambah Ahli -->
-                <a href="/tambah-ahli" class="group">
-                    <div class="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-4 text-center border border-amber-200 hover:border-amber-300 hover:shadow-md transition-all duration-300 cursor-pointer group-hover:scale-105 h-full">
-                        <div class="w-12 h-12 bg-amber-500 rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:bg-amber-600 transition-colors">
-                            <i class="fas fa-user-plus text-white text-lg"></i>
-                        </div>
-                        <p class="text-sm font-medium text-gray-900">Tambah Ahli</p>
-                        <p class="text-xs text-gray-500 mt-1">Daftar ahli baru</p>
-                    </div>
-                </a>
-
-                <!-- Tambah Program -->
-                <a href="/tambah-program" class="group">
-                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-4 text-center border border-blue-200 hover:border-blue-300 hover:shadow-md transition-all duration-300 cursor-pointer group-hover:scale-105 h-full">
-                        <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-600 transition-colors">
-                            <i class="fas fa-calendar-plus text-white text-lg"></i>
-                        </div>
-                        <p class="text-sm font-medium text-gray-900">Tambah Program</p>
-                        <p class="text-xs text-gray-500 mt-1">Jadual aktiviti</p>
-                    </div>
-                </a>
-
-                <!-- Bayaran Yuran -->
-                <a href="/bayaran-yuran" class="group">
-                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4 text-center border border-green-200 hover:border-green-300 hover:shadow-md transition-all duration-300 cursor-pointer group-hover:scale-105 h-full">
-                        <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:bg-green-600 transition-colors">
-                            <i class="fas fa-money-bill-wave text-white text-lg"></i>
-                        </div>
-                        <p class="text-sm font-medium text-gray-900">Bayaran Yuran</p>
-                        <p class="text-xs text-gray-500 mt-1">Kutipan bulanan</p>
-                    </div>
-                </a>
-
-                <!-- Laporan -->
-                <a href="/laporan" class="group">
-                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-4 text-center border border-purple-200 hover:border-purple-300 hover:shadow-md transition-all duration-300 cursor-pointer group-hover:scale-105 h-full">
-                        <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:bg-purple-600 transition-colors">
-                            <i class="fas fa-chart-bar text-white text-lg"></i>
-                        </div>
-                        <p class="text-sm font-medium text-gray-900">Laporan</p>
-                        <p class="text-xs text-gray-500 mt-1">Analisis data</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Notifications - Full width on mobile, 1/3 on desktop -->
-    <div class="xl:col-span-1">
-        <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 h-full">
-            <div class="flex justify-between items-center mb-6">
-                <h2 class="text-xl font-semibold text-gray-900">Notifikasi Terkini</h2>
-                <span class="bg-amber-100 text-amber-800 text-xs px-3 py-1 rounded-full font-medium">5 baru</span>
-            </div>
-            <div class="space-y-4 max-h-96 overflow-y-auto">
-                <div class="flex items-start p-4 bg-blue-50 rounded-xl border-l-4 border-blue-500">
-                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 mr-3">
-                        <i class="fas fa-user-plus text-blue-600"></i>
-                    </div>
-                    <div>
-                        <p class="text-sm font-medium text-gray-900">5 ahli baru mendaftar bulan ini</p>
-                        <p class="text-xs text-gray-500 mt-1">2 jam lalu</p>
-                    </div>
-                </div>
-                <div class="flex items-start p-4 bg-emerald-50 rounded-xl border-l-4 border-emerald-500">
-                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0 mr-3">
-                        <i class="fas fa-money-bill-wave text-emerald-600"></i>
-                    </div>
-                    <div>
-                        <p class="text-sm font-medium text-gray-900">Bayaran RM200 diterima (Ahmad)</p>
-                        <p class="text-xs text-gray-500 mt-1">1 hari lalu</p>
-                    </div>
-                </div>
-                <div class="flex items-start p-4 bg-amber-50 rounded-xl border-l-4 border-amber-500">
-                    <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0 mr-3">
-                        <i class="fas fa-exclamation-circle text-amber-600"></i>
-                    </div>
-                    <div>
-                        <p class="text-sm font-medium text-gray-900">3 ahli belum bayar yuran bulanan</p>
-                        <p class="text-xs text-gray-500 mt-1">2 hari lalu</p>
-                    </div>
-                </div>
-                <div class="flex items-start p-4 bg-gray-50 rounded-xl border-l-4 border-gray-500">
-                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0 mr-3">
-                        <i class="fas fa-calendar-alt text-gray-600"></i>
-                    </div>
-                    <div>
-                        <p class="text-sm font-medium text-gray-900">Mesyuarat AJK - 25 Dis 2024</p>
-                        <p class="text-xs text-gray-500 mt-1">3 hari lalu</p>
-                    </div>
-                </div>
-                <div class="flex items-start p-4 bg-blue-50 rounded-xl border-l-4 border-blue-500">
-                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 mr-3">
-                        <i class="fas fa-file-invoice text-blue-600"></i>
-                    </div>
-                    <div>
-                        <p class="text-sm font-medium text-gray-900">Laporan bulanan sedia dimuat turun</p>
-                        <p class="text-xs text-gray-500 mt-1">5 hari lalu</p>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 </div>
-</div>
-
 
 @endsection

@@ -49,8 +49,8 @@
 </head>
 <body class="bg-gray-50 min-h-screen">
     <!-- Header -->
-    
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-center">
+        <div class="max-w-7xl w-full px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center py-4">
                 <div class="flex items-center">
                     <div class="bg-primary-500 text-white p-2 rounded-lg mr-3">
@@ -58,92 +58,84 @@
                     </div>
                     <h1 class="text-2xl font-bold text-gray-900">Laporan Ahli Kariah</h1>
                 </div>
-                
             </div>
         </div>
-    </header>
+    </div>
 
-    <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+     <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <!-- Stats Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 card-hover">
-                <div class="flex items-center">
-                    <div class="p-3 rounded-lg bg-primary-50 text-primary-500 mr-4">
-                        <i class="fas fa-users text-xl"></i>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="stats-card bg-white rounded-2xl shadow-lg border border-gray-100 p-8 card-hover">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="p-3 rounded-xl bg-gradient-to-br from-primary-50 to-primary-100 text-primary-500 shadow-inner">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Jumlah Ahli</p>
+                            <p class="text-2xl font-bold text-gray-900">1,247</p>
+                        </div>
                     </div>
-                    <div>
-                        <p class="text-sm font-medium text-gray-500">Jumlah Ahli</p>
-                        <p class="text-2xl font-bold text-gray-900">1,247</p>
-                    </div>
-                </div>
-                <div class="mt-4 flex items-center text-sm">
-                    <span class="text-green-500 flex items-center">
-                        <i class="fas fa-arrow-up mr-1"></i> 5.2%
-                    </span>
-                    <span class="text-gray-500 ml-2">dari bulan lepas</span>
                 </div>
             </div>
 
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 card-hover">
-                <div class="flex items-center">
-                    <div class="p-3 rounded-lg bg-blue-50 text-blue-500 mr-4">
-                        <i class="fas fa-male text-xl"></i>
+            <div class="stats-card bg-white rounded-2xl shadow-lg border border-gray-100 p-8 card-hover">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="p-3 rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 text-blue-500 shadow-inner">
+                            <i class="fas fa-male text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Ahli Lelaki</p>
+                            <p class="text-2xl font-bold text-gray-900">642</p>
+                        </div>
                     </div>
-                    <div>
-                        <p class="text-sm font-medium text-gray-500">Ahli Lelaki</p>
-                        <p class="text-2xl font-bold text-gray-900">642</p>
-                    </div>
-                </div>
-                <div class="mt-4 flex items-center text-sm">
-                    <span class="text-green-500 flex items-center">
-                        <i class="fas fa-arrow-up mr-1"></i> 2.1%
-                    </span>
-                    <span class="text-gray-500 ml-2">dari bulan lepas</span>
                 </div>
             </div>
 
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 card-hover">
-                <div class="flex items-center">
-                    <div class="p-3 rounded-lg bg-pink-50 text-pink-500 mr-4">
-                        <i class="fas fa-female text-xl"></i>
+            <div class="stats-card bg-white rounded-2xl shadow-lg border border-gray-100 p-8 card-hover">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="p-3 rounded-xl bg-gradient-to-br from-pink-50 to-pink-100 text-pink-500 shadow-inner">
+                            <i class="fas fa-female text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Ahli Perempuan</p>
+                            <p class="text-2xl font-bold text-gray-900">605</p>
+                        </div>
                     </div>
-                    <div>
-                        <p class="text-sm font-medium text-gray-500">Ahli Perempuan</p>
-                        <p class="text-2xl font-bold text-gray-900">605</p>
-                    </div>
-                </div>
-                <div class="mt-4 flex items-center text-sm">
-                    <span class="text-green-500 flex items-center">
-                        <i class="fas fa-arrow-up mr-1"></i> 3.8%
-                    </span>
-                    <span class="text-gray-500 ml-2">dari bulan lepas</span>
                 </div>
             </div>
         </div>
 
         <!-- Charts + Notifications -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
-            <!-- Age Distribution -->
-            <div class="lg:col-span-2 bg-white rounded-xl shadow-sm p-6 border border-gray-200 card-hover">
-                <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-xl font-semibold text-gray-900">Taburan Umur Ahli</h2>
-                    <div class="relative">
-                        <select class="appearance-none bg-gray-50 border border-gray-300 text-gray-700 py-2 px-4 pr-8 rounded-lg leading-tight focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
-                            <option>Tahun 2023</option>
-                            <option>Tahun 2022</option>
-                            <option>Tahun 2021</option>
-                        </select>
-                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
-                            <i class="fas fa-chevron-down"></i>
+        <div class="flex justify-center">
+            <div class="w-full max-w-4xl">
+                <!-- Age Distribution -->
+                    <div class="stats-card bg-white rounded-2xl shadow-lg border border-gray-100 p-8 card-hover">
+                        <div class="flex justify-between items-center mb-8">
+                            <div>
+                                <h1 class="text-2xl font-bold text-gray-900">Statistik Umur Ahli</h1>
+                            </div>
+                            <div class="relative">
+                                <select class="appearance-none bg-gradient-to-br from-gray-50 to-white border border-gray-200 text-gray-700 py-3 px-6 pr-10 rounded-xl leading-tight focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 shadow-sm transition-all duration-200">
+                                    <option>Tahun 2023</option>
+                                    <option>Tahun 2022</option>
+                                    <option>Tahun 2021</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="ageChart"></canvas>
                         </div>
                     </div>
-                </div>
-                <div class="chart-container">
-                    <canvas id="ageChart"></canvas>
-                </div>
 
-       
+            </div>
+        </div>
     </main>
 
     <script>
@@ -157,14 +149,16 @@
                     datasets: [{
                         data: [320, 450, 280, 197],
                         backgroundColor: [
-                            'rgba(245, 158, 11, 0.8)',
-                            'rgba(59, 130, 246, 0.8)',
-                            'rgba(16, 185, 129, 0.8)',
-                            'rgba(107, 114, 128, 0.8)'
+                            'rgba(245, 158, 11, 0.9)',
+                            'rgba(59, 130, 246, 0.9)',
+                            'rgba(16, 185, 129, 0.9)',
+                            'rgba(107, 114, 128, 0.9)'
                         ],
-                        borderWidth: 2,
+                        borderWidth: 3,
                         borderColor: '#ffffff',
-                        hoverOffset: 15
+                        hoverOffset: 20,
+                        borderRadius: 8,
+                        spacing: 2
                     }]
                 },
                 options: {
@@ -174,29 +168,42 @@
                         legend: {
                             position: 'bottom',
                             labels: { 
-                                padding: 20, 
+                                padding: 25, 
                                 usePointStyle: true,
                                 font: {
-                                    size: 12
-                                }
+                                    size: 13,
+                                    family: 'Inter',
+                                    weight: '500'
+                                },
+                                color: '#374151'
                             }
                         },
                         tooltip: {
+                            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                            titleColor: '#1f2937',
+                            bodyColor: '#374151',
+                            borderColor: '#e5e7eb',
+                            borderWidth: 1,
+                            cornerRadius: 12,
+                            padding: 12,
                             callbacks: {
                                 label: function(context) {
                                     const label = context.label || '';
                                     const value = context.raw || 0;
                                     const total = context.dataset.data.reduce((a, b) => a + b, 0);
                                     const percentage = Math.round((value / total) * 100);
-                                    return `${label}: ${value} (${percentage}%)`;
+                                    return `${label}: ${value} ahli (${percentage}%)`;
                                 }
                             }
                         }
                     },
-                    cutout: '60%'
+                    cutout: '55%',
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
                 }
             });
-           
         });
     </script>
 </body>

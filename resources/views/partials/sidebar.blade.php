@@ -67,7 +67,7 @@
                         d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/>
               </svg>
             </div>
-            <span x-show="open" x-transition class="ml-3">Dashboard</span>
+            <span x-show="open" x-transition class="ml-3">Laman Utama</span>
         </a>
 
           <!-- Profile -->
@@ -113,9 +113,9 @@
                 </svg>
             </button>
             <div x-show="openCommittee && open" x-transition x-cloak class="ml-9 mt-1 space-y-1">
-                <a href="/senaraiahli" class="block p-2 pl-3 rounded-lg hover:bg-gold-50 text-gray-600 text-sm transition-colors">Senarai Ahli Kariah</a>
-                <a href="/pic/members/create" class="block p-2 pl-3 rounded-lg hover:bg-gold-50 text-gray-600 text-sm transition-colors">Tambah Ahli</a>
-                <a href="/laporanahli" class="block p-2 pl-3 rounded-lg hover:bg-gold-50 text-gray-600 text-sm transition-colors">Laporan Ahli</a>
+                <a href="/list" class="block p-2 pl-3 rounded-lg hover:bg-gold-50 text-gray-600 text-sm transition-colors">Maklumat Ahli</a>
+                <a href="/register" class="block p-2 pl-3 rounded-lg hover:bg-gold-50 text-gray-600 text-sm transition-colors">Tambah Ahli</a>
+                <!-- <a href="/laporanahli" class="block p-2 pl-3 rounded-lg hover:bg-gold-50 text-gray-600 text-sm transition-colors">Laporan Ahli</a> -->
             </div>
         </div>
 
@@ -160,33 +160,13 @@
                 </svg>
             </button>
             <div x-show="openKhairat && open" x-transition x-cloak class="ml-9 mt-1 space-y-1">
-                <a href="/list" class="block p-2 pl-3 rounded-lg hover:bg-gold-50 text-gray-600 text-sm transition-colors">Tuntutan Khairat</a>
+                <a href="/ajk/tuntutan" class="block p-2 pl-3 rounded-lg hover:bg-gold-50 text-gray-600 text-sm transition-colors">Tuntutan Khairat</a>
+                <a href="/manual" class="block p-2 pl-3 rounded-lg hover:bg-gold-50 text-gray-600 text-sm transition-colors">Tuntutan Manual</a>
                 
             </div>
         </div>
 
-        <!-- Events -->
-        <div>
-            <button @click="openEvents = !openEvents" 
-                class="flex items-center w-full p-3 rounded-xl hover:bg-gold-50 text-gray-700 font-medium transition-all duration-200 group">
-                <div class="p-1.5 rounded-lg bg-gold-50 group-hover:bg-gold-100 transition-colors">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gold-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                            d="M12 8v4l3 3m6 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                  </svg>
-                </div>
-                <span x-show="open" x-transition class="ml-3 flex-1 text-left">Events & Announcements</span>
-                <svg x-show="open" xmlns="http://www.w3.org/2000/svg" 
-                     :class="openEvents ? 'rotate-180 transform transition duration-200' : 'transition duration-200'" 
-                     class="h-4 w-4 text-gold-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
-            </button>
-            <div x-show="openEvents && open" x-transition x-cloak class="ml-9 mt-1 space-y-1">
-                <a href="/pic/events/add" class="block p-2 pl-3 rounded-lg hover:bg-gold-50 text-gray-600 text-sm transition-colors">Add Events</a>
-            </div>
-        </div>
-
+       
      
       
     </nav>

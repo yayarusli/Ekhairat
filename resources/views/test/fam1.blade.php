@@ -1,4 +1,4 @@
-@extends ('layouts.app')
+@extends ('layouts.user')
 @section ('content')
     <script>
         tailwind.config = {
@@ -17,6 +17,77 @@
                 }
             }
         }
+
+        // Data status ahli - akan diupdate bila proses tuntutan
+        let ahliStatus = {
+            'Siti binti Mohd': 'active-claim', // merah - ada tuntutan aktif
+            'Ahmad bin Mahmud': 'normal',      // normal
+            'Ali bin Ahmad': 'normal',         // normal  
+            'Aishah binti Ahmad': 'normal'     // normal
+        };
+
+        function updateAhliCardColors() {
+            Object.keys(ahliStatus).forEach(nama => {
+                const card = document.querySelector(`[data-ahli-name="${nama}"]`);
+                if (card) {
+                    // Remove all status classes
+                    card.classList.remove('border-red-500', 'bg-red-50', 'border-gray-400', 'bg-gray-100');
+                    
+                    // Add appropriate classes based on status
+                    if (ahliStatus[nama] === 'active-claim') {
+                        card.classList.add('border-red-500', 'bg-red-50');
+                    } else if (ahliStatus[nama] === 'completed-claim') {
+                        card.classList.add('border-gray-400', 'bg-gray-100');
+                    }
+                }
+            });
+        }
+
+        function processClaim(action, namaAhli) {
+            if (action === 'lulus') {
+                if (confirm(`Adakah anda pasti ingin meluluskan tuntutan untuk ${namaAhli}?`)) {
+                    // Update status ahli
+                    ahliStatus[namaAhli] = 'completed-claim';
+                    
+                    // Update UI
+                    updateAhliCardColors();
+                    
+                    // Hide/selesaikan permintaan khairat
+                    const permintaanCard = document.querySelector('.border-blue-200');
+                    if (permintaanCard) {
+                        permintaanCard.style.display = 'none';
+                    }
+                    
+                    // Update notification
+                    const notifBadge = document.querySelector('.bg-blue-100');
+                    if (notifBadge) {
+                        notifBadge.textContent = 'Tiada Permintaan';
+                        notifBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-800';
+                    }
+                    
+                    alert(`Tuntutan untuk ${namaAhli} telah berjaya diluluskan!`);
+                }
+            } else if (action === 'tolak') {
+                if (confirm(`Adakah anda pasti ingin menolak tuntutan untuk ${namaAhli}?`)) {
+                    // Kembalikan status kepada normal
+                    ahliStatus[namaAhli] = 'normal';
+                    updateAhliCardColors();
+                    
+                    // Hide permintaan
+                    const permintaanCard = document.querySelector('.border-blue-200');
+                    if (permintaanCard) {
+                        permintaanCard.style.display = 'none';
+                    }
+                    
+                    alert(`Tuntutan untuk ${namaAhli} telah ditolak.`);
+                }
+            }
+        }
+
+        // Initialize card colors on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAhliCardColors();
+        });
     </script>
 
     <div class="container mx-auto px-4 py-8">
@@ -46,46 +117,10 @@
                     </div>
                     <div class="bg-green-50 border border-green-200 rounded-lg px-4 py-3">
                         <p class="text-green-800 font-medium">Status Keluarga: <span class="font-bold">Aktif</span></p>
-                        
                     </div>
                 </div>
             </div>
         </header>
-
-        <!-- Ringkasan Pembayaran -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-            <div class="bg-white rounded-xl shadow-sm p-6 flex items-center">
-                <div class="rounded-full bg-blue-100 p-3 mr-4">
-                    <i class="fas fa-users text-primary text-xl"></i>
-                </div>
-                <div>
-                    <p class="text-sm text-gray-500">Jumlah Ahli</p>
-                    <p class="text-2xl font-bold text-dark">4</p>
-                </div>
-            </div>
-            
-            <div class="bg-white rounded-xl shadow-sm p-6 flex items-center">
-                <div class="rounded-full bg-green-100 p-3 mr-4">
-                    <i class="fas fa-check-circle text-success text-xl"></i>
-                </div>
-                <div>
-                    <p class="text-sm text-gray-500">Lengkap Bayar</p>
-                    <p class="text-2xl font-bold text-dark">3</p>
-                </div>
-            </div>
-            
-            <div class="bg-white rounded-xl shadow-sm p-6 flex items-center">
-                <div class="rounded-full bg-yellow-100 p-3 mr-4">
-                    <i class="fas fa-clock text-warning text-xl"></i>
-                </div>
-                <div>
-                    <p class="text-sm text-gray-500">Belum Lengkap</p>
-                    <p class="text-2xl font-bold text-dark">1</p>
-                </div>
-            </div>
-            
-
-        </div>
 
         <!-- Permintaan Khairat Aktif -->
         <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
@@ -98,7 +133,7 @@
             </div>
 
             <div class="space-y-4">
-                <!-- Permintaan 1 -->
+                <!-- Permintaan 1 - Untuk Siti binti Mohd -->
                 <div class="border border-blue-200 rounded-lg p-4 bg-blue-50">
                     <div class="flex flex-col md:flex-row md:items-center justify-between mb-3">
                         <div>
@@ -106,460 +141,219 @@
                             <p class="text-sm text-gray-600">Dihantar: 15 Mac 2024 • Status: <span class="font-medium text-blue-700">Dalam Proses</span></p>
                         </div>
                         <div class="flex gap-2 mt-2 md:mt-0">
-                            <button class="px-3 py-1.5 bg-green-500 text-white rounded-lg text-sm hover:bg-green-600 transition-colors">
+                            <button onclick="processClaim('lulus', 'Siti binti Mohd')" class="px-3 py-1.5 bg-green-500 text-white rounded-lg text-sm hover:bg-green-600 transition-colors">
                                 <i class="fas fa-check mr-1"></i>Lulus
                             </button>
-                            <button class="px-3 py-1.5 bg-red-500 text-white rounded-lg text-sm hover:bg-red-600 transition-colors">
+                            <button onclick="processClaim('tolak', 'Siti binti Mohd')" class="px-3 py-1.5 bg-red-500 text-white rounded-lg text-sm hover:bg-red-600 transition-colors">
                                 <i class="fas fa-times mr-1"></i>Tolak
                             </button>
                         </div>
                     </div>
                     
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                    <h4 class="text-sm font-medium text-gray-700 mb-2">Dokumen Dihantar:</h4>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <!-- Fail 1 -->
-                        <div class="flex items-center justify-between p-3 bg-white rounded border shadow-sm">
-                            <div class="flex items-center">
-                                <i class="fas fa-file-pdf text-red-500 mr-2"></i>
-                                <span class="text-sm font-medium text-gray-700">Sijil_Kematian.pdf</span>
-                            </div>
-                            <button class="text-primary hover:text-secondary">
-                                <i class="fas fa-download"></i>
-                            </button>
-                        </div>
-
-                        <!-- Fail 2 -->
-                        <div class="flex items-center justify-between p-3 bg-white rounded border shadow-sm">
-                            <div class="flex items-center">
-                                <i class="fas fa-file-image text-green-500 mr-2"></i>
-                                <span class="text-sm font-medium text-gray-700">Borang_Tuntutan.pdf</span>
-                            </div>
-                            <button class="text-primary hover:text-secondary">
-                                <i class="fas fa-download"></i>
-                            </button>
-                        </div>
-
-                        <!-- Fail 3 -->
-                        <div class="flex items-center justify-between p-3 bg-white rounded border shadow-sm">
-                            <div class="flex items-center">
-                                <i class="fas fa-file-image text-green-500 mr-2"></i>
-                                <span class="text-sm font-medium text-gray-700">Salinan_IC_Pewaris.pdf</span>
-                            </div>
-                            <button class="text-primary hover:text-secondary">
-                                <i class="fas fa-download"></i>
-                            </button>
-                        </div>
-
-                        <!-- Fail 4 -->
-                        <div class="flex items-center justify-between p-3 bg-white rounded border shadow-sm">
-                            <div class="flex items-center">
-                                <i class="fas fa-file-image text-green-500 mr-2"></i>
-                                <span class="text-sm font-medium text-gray-700">Salinan_Muka_Depan_Bank_Pewaris.pdf</span>
-                            </div>
-                            <button class="text-primary hover:text-secondary">
-                                <i class="fas fa-download"></i>
-                            </button>
-                        </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Borang E-Form yang telah diisi -->
+    <div>
+        <h4 class="text-sm font-medium text-gray-700 mb-3 flex items-center">
+            <i class="fas fa-file-contract mr-2 text-blue-500"></i>
+            Borang E-Form Tuntutan
+        </h4>
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border-2 border-dashed border-blue-200 p-4 hover:shadow-md transition-all duration-300 cursor-pointer group">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-blue-200 transition-colors">
+                        <i class="fas fa-file-alt text-blue-600 text-lg"></i>
                     </div>
-                </div>    
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Senarai Ahli Keluarga -->
-        <div class="mb-8">
-            <div class="flex justify-between items-center mb-6">
-                <h2 class="text-xl font-bold text-dark">Senarai Ahli Keluarga</h2>
-                <div class="flex gap-2">
-                    <button class="flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
-                        <i class="fas fa-print"></i>
-                        <span>Cetak</span>
-                    </button>
-                    <button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors">
-                        <i class="fas fa-file-export"></i>
-                        <span>Eksport</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Kad Ahli 1: Ketua Keluarga -->
-                <div class="bg-white rounded-xl shadow-sm border-l-4 border-primary overflow-hidden">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="flex items-center">
-                                <div class="flex-shrink-0 h-12 w-12 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center text-white font-bold shadow-sm mr-3">
-                                    AM
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-gray-900">Ahmad bin Mahmud</h3>
-                                    <p class="text-sm text-gray-500">Ketua Keluarga • 45 tahun</p>
-                                </div>
-                            </div>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                <i class="fas fa-crown mr-1 text-yellow-500"></i>
-                                Ketua
+                    <div>
+                        <h5 class="font-semibold text-gray-900 text-sm">Borang Tuntutan Khairat Kematian</h5>
+                        <p class="text-xs text-gray-600 mt-1">E-Form yang telah diisi oleh pemohon</p>
+                        <div class="flex items-center mt-1">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
+                                <i class="fas fa-check-circle mr-1 text-xs"></i>
+                                Telah Diisi
                             </span>
-                        </div>
-                        
-                        <div class="space-y-3 mb-6">
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-500">No. K/P:</span>
-                                <span class="text-sm font-medium">750101-01-1234</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-500">No. Telefon:</span>
-                                <span class="text-sm font-medium">012-3456789</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-500">Status:</span>
-                                <span class="text-sm font-medium">Bekerja</span>
-                            </div>
-                        </div>
-                        
-                        <!-- Status Pembayaran -->
-                        <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-sm font-medium text-green-800">Status Pembayaran</span>
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                    <i class="fas fa-check-circle mr-1"></i>
-                                    Lengkap
-                                </span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-green-700">Jumlah Bayaran:</span>
-                                <span class="font-medium text-green-800">RM 50.00</span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-green-700">Tarikh Bayar:</span>
-                                <span class="font-medium text-green-800">15 Jan 2024</span>
-                            </div>
-                            <div class="mt-3 pt-3 border-t border-green-200">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-sm font-medium text-green-800">Status Tuntutan:</span>
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                        Layak Tuntut
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <button class="w-full py-2.5 bg-success text-white rounded-lg hover:bg-green-600 transition-colors font-medium">
-                            <i class="fas fa-file-invoice-dollar mr-2"></i>
-                            Proses Tuntutan
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Kad Ahli 2: Isteri -->
-                <div class="bg-white rounded-xl shadow-sm border-l-4 border-pink-500 overflow-hidden">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="flex items-center">
-                                <div class="flex-shrink-0 h-12 w-12 bg-gradient-to-r from-pink-500 to-purple-500 rounded-lg flex items-center justify-center text-white font-bold shadow-sm mr-3">
-                                    SM
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-gray-900">Siti binti Mohd</h3>
-                                    <p class="text-sm text-gray-500">Isteri • 38 tahun</p>
-                                </div>
-                            </div>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-                                <i class="fas fa-user mr-1"></i>
-                                Isteri
-                            </span>
-                        </div>
-                        
-                        <div class="space-y-3 mb-6">
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-500">No. K/P:</span>
-                                <span class="text-sm font-medium">820315-08-5678</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-500">No. Telefon:</span>
-                                <span class="text-sm font-medium">013-9876543</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-500">Status:</span>
-                                <span class="text-sm font-medium">Tidak Bekerja</span>
-                            </div>
-                        </div>
-                        
-                        <!-- Status Pembayaran -->
-                        <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-sm font-medium text-green-800">Status Pembayaran</span>
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                    <i class="fas fa-check-circle mr-1"></i>
-                                    Lengkap
-                                </span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-green-700">Jumlah Bayaran:</span>
-                                <span class="font-medium text-green-800">RM 50.00</span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-green-700">Tarikh Bayar:</span>
-                                <span class="font-medium text-green-800">15 Jan 2024</span>
-                            </div>
-                            <div class="mt-3 pt-3 border-t border-green-200">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-sm font-medium text-green-800">Status Tuntutan:</span>
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                        Layak Tuntut
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <button class="w-full py-2.5 bg-success text-white rounded-lg hover:bg-green-600 transition-colors font-medium">
-                            <i class="fas fa-file-invoice-dollar mr-2"></i>
-                            Proses Tuntutan
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Kad Ahli 3: Anak -->
-                <div class="bg-white rounded-xl shadow-sm border-l-4 border-amber-500 overflow-hidden">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="flex items-center">
-                                <div class="flex-shrink-0 h-12 w-12 bg-gradient-to-r from-amber-500 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold shadow-sm mr-3">
-                                    AA
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-gray-900">Ali bin Ahmad</h3>
-                                    <p class="text-sm text-gray-500">Anak • 16 tahun</p>
-                                </div>
-                            </div>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
-                                <i class="fas fa-user-graduate mr-1"></i>
-                                Anak Kandung
-                            </span>
-                        </div>
-                        
-                        <div class="space-y-3 mb-6">
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-500">No. K/P:</span>
-                                <span class="text-sm font-medium">070525-14-9012</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-500">No. Telefon:</span>
-                                <span class="text-sm font-medium">011-3344556</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-500">Status:</span>
-                                <span class="text-sm font-medium">Pelajar</span>
-                            </div>
-                        </div>
-                        
-                        <!-- Status Pembayaran -->
-                        <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-sm font-medium text-green-800">Status Pembayaran</span>
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                    <i class="fas fa-check-circle mr-1"></i>
-                                    Lengkap
-                                </span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-green-700">Jumlah Bayaran:</span>
-                                <span class="font-medium text-green-800">RM 25.00</span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-green-700">Tarikh Bayar:</span>
-                                <span class="font-medium text-green-800">20 Jan 2024</span>
-                            </div>
-                            <div class="mt-3 pt-3 border-t border-green-200">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-sm font-medium text-green-800">Status Tuntutan:</span>
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                        Layak Tuntut
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <button class="w-full py-2.5 bg-success text-white rounded-lg hover:bg-green-600 transition-colors font-medium">
-                            <i class="fas fa-file-invoice-dollar mr-2"></i>
-                            Proses Tuntutan
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Kad Ahli 4: Anak (Belum Lengkap Bayaran) -->
-                <div class="bg-white rounded-xl shadow-sm border-l-4 border-warning overflow-hidden">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="flex items-center">
-                                <div class="flex-shrink-0 h-12 w-12 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-lg flex items-center justify-center text-white font-bold shadow-sm mr-3">
-                                    AA
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-gray-900">Aishah binti Ahmad</h3>
-                                    <p class="text-sm text-gray-500">Anak • 12 tahun</p>
-                                </div>
-                            </div>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
-                                <i class="fas fa-user-graduate mr-1"></i>
-                                Anak Kandung
-                            </span>
-                        </div>
-                        
-                        <div class="space-y-3 mb-6">
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-500">No. K/P:</span>
-                                <span class="text-sm font-medium">110815-10-3456</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-500">No. Telefon:</span>
-                                <span class="text-sm font-medium">Tiada</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-500">Status:</span>
-                                <span class="text-sm font-medium">Pelajar</span>
-                            </div>
-                        </div>
-                        
-                        <!-- Status Pembayaran -->
-                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-sm font-medium text-yellow-800">Status Pembayaran</span>
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                                    <i class="fas fa-exclamation-circle mr-1"></i>
-                                    Belum Lengkap
-                                </span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-yellow-700">Jumlah Bayaran:</span>
-                                <span class="font-medium text-yellow-800">RM 15.00 / 25.00</span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-yellow-700">Baki:</span>
-                                <span class="font-medium text-yellow-800">RM 10.00</span>
-                            </div>
-                            <div class="mt-3 pt-3 border-t border-yellow-200">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-sm font-medium text-yellow-800">Status Tuntutan:</span>
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                                        Belum Layak
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <button class="w-full py-2.5 bg-warning text-white rounded-lg hover:bg-amber-500 transition-colors font-medium" disabled>
-                            <i class="fas fa-ban mr-2"></i>
-                            Belum Layak Tuntut
-                        </button>
-                    </div>
-                </div>
-
-                
-            </div>
-        </div>
-
-        <!-- Dokumen & Sejarah Khairat -->
-        <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
-            <h2 class="text-xl font-bold text-dark mb-6">Dokumen & Sejarah Khairat</h2>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Sejarah Permintaan Khairat -->
-                <div>
-                    <h3 class="font-medium text-gray-700 mb-4">TIADA REKOD</h3>
-                    
-                </div>
-                
-              
-            </div>
-        </div>
-
-        <!-- Ringkasan Pembayaran Keluarga -->
-        <div class="bg-white rounded-xl shadow-sm p-6">
-            <h2 class="text-xl font-bold text-dark mb-4">Ringkasan Pembayaran Khairat Keluarga</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <h3 class="font-medium text-gray-700 mb-3">Maklumat Pembayaran</h3>
-                    <div class="space-y-3">
-                        <div class="flex justify-between">
-                            <span class="text-gray-600">Jumlah Ahli:</span>
-                            <span class="font-medium">5 orang</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-600">Jumlah Penuh:</span>
-                            <span class="font-medium">RM 175.00</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-600">Telah Dibayar:</span>
-                            <span class="font-medium text-green-600">RM 140.00</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-600">Baki:</span>
-                            <span class="font-medium text-red-600">RM 35.00</span>
-                        </div>
-                        <div class="pt-3 border-t border-gray-200">
-                            <div class="flex justify-between">
-                                <span class="text-gray-600 font-medium">Status Keluarga:</span>
-                                <span class="font-medium text-green-600">Lengkap Bayar (3/4)</span>
-                            </div>
+                            <span class="text-xs text-gray-500 ml-2">Dihantar: 15 Mac 2024</span>
                         </div>
                     </div>
                 </div>
-                <div>
-                    <h3 class="font-medium text-gray-700 mb-3">Tindakan</h3>
-                    <div class="space-y-3">
-                        <button class="w-full flex items-center justify-center gap-2 py-3 bg-success text-white rounded-lg hover:bg-green-600 transition-colors font-medium">
-                            <i class="fas fa-file-invoice-dollar"></i>
-                            Tuntut Untuk Semua Yang Layak
-                        </button>
-                        <button class="w-full flex items-center justify-center gap-2 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors font-medium">
-                            <i class="fas fa-history"></i>
-                            Lihat Sejarah Pembayaran
-                        </button>
-                    </div>
-                </div>
+                <button onclick="viewEForm()" class="flex items-center gap-2 px-3 py-2 bg-blue-500 text-white rounded-lg text-sm hover:bg-blue-600 transition-colors group-hover:scale-105">
+                    <i class="fas fa-eye mr-1"></i>
+                    Lihat Borang
+                </button>
             </div>
         </div>
     </div>
 
-    <script>
-        // Fungsi untuk proses tuntutan
-        document.querySelectorAll('button').forEach(button => {
-            if (button.textContent.includes('Proses Tuntutan')) {
-                button.addEventListener('click', function() {
-                    const card = this.closest('.bg-white');
-                    const name = card.querySelector('h3').textContent;
-                    
-                    // Simulasi proses tuntutan
-                    alert(`Memproses tuntutan untuk: ${name}\n\nTuntutan sedang diproses. Sila tunggu...`);
-                    
-                    // Dalam aplikasi sebenar, ini akan menghantar permintaan ke server
-                    setTimeout(() => {
-                        alert(`Tuntutan untuk ${name} berjaya diproses!`);
-                    }, 1500);
-                });
-            }
-        });
+    <!-- Dokumen Sokongan -->
+    <div>
+        <h4 class="text-sm font-medium text-gray-700 mb-3 flex items-center">
+            <i class="fas fa-paperclip mr-2 text-green-500"></i>
+            Dokumen Sokongan Dihantar
+        </h4>
+        <div class="space-y-3">
+            <!-- Dokumen 1: Sijil Kematian -->
+            <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200 group">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-red-200 transition-colors">
+                        <i class="fas fa-file-pdf text-red-600"></i>
+                    </div>
+                    <div>
+                        <span class="text-sm font-medium text-gray-700 block">Sijil Kematian.pdf</span>
+                        <div class="flex items-center mt-1">
+                            <span class="text-xs text-gray-500">2.4 MB</span>
+                            <span class="w-1 h-1 bg-gray-400 rounded-full mx-2"></span>
+                            <span class="text-xs text-green-600 font-medium">Wajib</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="previewDocument('sijil-kematian')" class="p-2 text-blue-500 hover:text-blue-700 transition-colors" title="Pratonton">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button onclick="downloadDocument('sijil-kematian')" class="p-2 text-green-500 hover:text-green-700 transition-colors" title="Muat Turun">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
 
-        // Fungsi untuk bayar baki
-        document.querySelector('button:contains("Bayar Baki")').addEventListener('click', function() {
-            alert('Membuka halaman pembayaran baki...\n\nJumlah baki: RM 35.00');
-        });
+            <!-- Dokumen 2: Salinan IC Pewaris -->
+            <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200 group">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-blue-200 transition-colors">
+                        <i class="fas fa-id-card text-blue-600"></i>
+                    </div>
+                    <div>
+                        <span class="text-sm font-medium text-gray-700 block">Salinan IC Pewaris.pdf</span>
+                        <div class="flex items-center mt-1">
+                            <span class="text-xs text-gray-500">1.8 MB</span>
+                            <span class="w-1 h-1 bg-gray-400 rounded-full mx-2"></span>
+                            <span class="text-xs text-green-600 font-medium">Wajib</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="previewDocument('ic-pewaris')" class="p-2 text-blue-500 hover:text-blue-700 transition-colors" title="Pratonton">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button onclick="downloadDocument('ic-pewaris')" class="p-2 text-green-500 hover:text-green-700 transition-colors" title="Muat Turun">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
 
-        // Fungsi untuk tuntut semua yang layak
-        document.querySelector('button:contains("Tuntut Untuk Semua Yang Layak")').addEventListener('click', function() {
-            alert('Memproses tuntutan untuk semua ahli yang layak...\n\n3 tuntutan sedang diproses.');
-        });
+            <!-- Dokumen 3: Salinan Akaun Bank -->
+            <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200 group">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-green-200 transition-colors">
+                        <i class="fas fa-university text-green-600"></i>
+                    </div>
+                    <div>
+                        <span class="text-sm font-medium text-gray-700 block">Salinan Akaun Bank.pdf</span>
+                        <div class="flex items-center mt-1">
+                            <span class="text-xs text-gray-500">2.1 MB</span>
+                            <span class="w-1 h-1 bg-gray-400 rounded-full mx-2"></span>
+                            <span class="text-xs text-green-600 font-medium">Wajib</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="previewDocument('akaun-bank')" class="p-2 text-blue-500 hover:text-blue-700 transition-colors" title="Pratonton">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button onclick="downloadDocument('akaun-bank')" class="p-2 text-green-500 hover:text-green-700 transition-colors" title="Muat Turun">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function viewEForm() {
+    // Simulasi membuka borang e-form
+    const modal = document.createElement('div');
+    modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+    modal.innerHTML = `
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+            <div class="flex justify-between items-center p-6 border-b border-gray-200">
+                <h3 class="text-lg font-bold text-gray-900">Borang Tuntutan Khairat Kematian</h3>
+                <button onclick="this.closest('.fixed').remove()" class="text-gray-500 hover:text-gray-700 p-2">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto max-h-[70vh]">
+                <div class="bg-gray-50 rounded-lg p-6 mb-4">
+                    <h4 class="font-semibold text-gray-900 mb-4">Maklumat Pemohon</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div><strong>Nama:</strong> Ahmad bin Mahmud</div>
+                        <div><strong>No. IC:</strong> 750101-01-1234</div>
+                        <div><strong>No. Telefon:</strong> 012-3456789</div>
+                        <div><strong>Alamat:</strong> No. 12, Jalan Merak 5, Taman Seri Indah</div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h4 class="font-semibold text-gray-900 mb-4">Maklumat Si Mati</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div><strong>Nama Si Mati:</strong> Siti binti Mohd</div>
+                        <div><strong>No. IC Si Mati:</strong> 820315-08-5678</div>
+                        <div><strong>Hubungan:</strong> Isteri</div>
+                        <div><strong>Tarikh Kematian:</strong> 15 Mac 2024</div>
+                        <div><strong>Tempat Kematian:</strong> Hospital Kajang</div>
+                        <div><strong>Jumlah Tuntutan:</strong> RM 2,000.00</div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <p class="text-sm text-yellow-800 flex items-center">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Borang ini telah diisi secara digital oleh pemohon melalui sistem e-Khairat
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-end p-6 border-t border-gray-200 bg-gray-50">
+                <button onclick="this.closest('.fixed').remove()" class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+}
 
-        // Fungsi untuk download dokumen
-        document.querySelectorAll('.fa-download').forEach(icon => {
-            icon.addEventListener('click', function() {
-                const fileName = this.closest('.flex.items-center.justify-between').querySelector('.font-medium').textContent;
-                alert(`Mendownload dokumen: ${fileName}`);
-            });
-        });
-    </script>
-@endsection
+function previewDocument(docType) {
+    const docNames = {
+        'sijil-kematian': 'Sijil Kematian',
+        'ic-pewaris': 'Salinan IC Pewaris', 
+        'akaun-bank': 'Salinan Akaun Bank'
+    };
+    
+    alert(`Membuka pratonton: ${docNames[docType]}\n\nDalam sistem sebenar, dokumen akan dipaparkan dalam viewer PDF.`);
+}
+
+function downloadDocument(docType) {
+    const docNames = {
+        'sijil-kematian': 'Sijil Kematian',
+        'ic-pewaris': 'Salinan IC Pewaris',
+        'akaun-bank': 'Salinan Akaun Bank'
+    };
+    
+    alert(`Memuat turun: ${docNames[docType]}\n\nDokumen sedang dimuat turun...`);
+    
+    // Simulasi download delay
+    setTimeout(() => {
+        alert(`${docNames[docType]} berjaya dimuat turun!`);
+    }, 1000);
+}
+</script>
+
+<style>
+/* Custom hover effects */
+.group:hover .group-hover\:scale-105 {
+    transform: scale(1.05);
+}
+
+/* Smooth transitions */
+.transition-all {
+    transition: all 0.3s ease;
+}
+</style>

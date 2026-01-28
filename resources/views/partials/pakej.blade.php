@@ -83,17 +83,12 @@
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
+<body class="bg-gradient-to-br from-gray-100 to-gray-100 min-h-screen">
     <section id="pakej" class="py-16 w-full">
         <div class="container mx-auto px-6 max-w-6xl">
             <!-- Section Header -->
             <div class="text-center mb-16 animate-slide-up">
                 <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Pilih Pelan Premium</h2>
-                <div class="inline-flex items-center bg-gradient-to-r from-premium-500 to-mega-500 text-white text-sm font-medium px-4 py-3 rounded-full shadow-lg animate-float relative overflow-hidden">
-                    <div class="absolute inset-0 bg-white/20 backdrop-blur-sm"></div>
-                    <i class="fas fa-gift mr-2 z-10"></i>
-                    <span class="z-10">Dapatkan 2 bulan percuma untuk semua pakej</span>
-                </div>
             </div>
 
             <!-- Pricing Cards -->
@@ -117,7 +112,7 @@
                         <div class="mb-8">
                             <div class="flex justify-between items-start mb-4">
                                 <div>
-                                    <h3 class="text-2xl font-bold text-gray-900">PREMIUM</h3>
+                                    <h3 class="text-2xl font-bold text-gray-900">BASIC</h3>
                                     <div class="flex items-center mt-1">
                                         <i class="fas fa-star text-premium-500 text-sm mr-1"></i>
                                         <i class="fas fa-star text-premium-500 text-sm mr-1"></i>
@@ -158,7 +153,7 @@
                                     <div class="bg-premium-100 rounded-lg p-2 mr-4 flex-shrink-0 feature-icon">
                                         <i class="fas fa-check text-premium-600"></i>
                                     </div>
-                                    <span class="text-gray-700">2 akaun Pengurus Sistem</span>
+                                    <span class="text-gray-700">1 akaun Pengurus Sistem</span>
                                 </li>
                                
                                 <li class="feature-item flex items-start">
@@ -215,7 +210,7 @@
   <!-- Header -->
   <div class="flex justify-between items-start mb-4">
     <div>
-      <h3 class="text-2xl font-bold text-white tracking-wide">MEGA PREMIUM</h3>
+      <h3 class="text-2xl font-bold text-white tracking-wide">PREMIUM</h3>
       <div class="flex items-center mt-1">
         <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
         <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
@@ -233,7 +228,7 @@
   <!-- Price -->
   <div class="mb-4">
     <div class="flex items-baseline">
-      <span class="text-4xl font-bold text-white drop-shadow-lg">RM 199</span>
+      <span class="text-4xl font-bold text-white drop-shadow-lg">RM 149</span>
       <span class="text-gray-300 ml-2">/ bulan</span>
     </div>
     <div class="mt-2 bg-white/10 text-gray-100 text-sm font-medium px-4 py-2 rounded-lg inline-block border border-white/20 backdrop-blur-sm">
@@ -256,7 +251,7 @@
         <div class="bg-green-500/10 rounded-lg p-2 mr-4 flex-shrink-0 border border-green-400/20">
           <i class="fas fa-check text-green-400"></i>
         </div>
-        <span class="text-gray-100">5 akaun Pengurus</span>
+        <span class="text-gray-100">3 akaun Pengurus</span>
       </li>
       
       <li class="feature-item flex items-start">

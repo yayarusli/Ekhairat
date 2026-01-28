@@ -16,7 +16,7 @@
           ['icon' => '👤', 'title' => 'Keahlian Digital', 'desc' => 'Pendaftaran ahli, pengurusan tanggungan dan kemaskini maklumat secara realtime.'],
           ['icon' => '🛡️', 'title' => 'Pembayaran Selamat', 'desc' => 'Sistem pembayaran yuran yang selamat dengan penjejakan transaksi yang telus.'],
           ['icon' => '📱', 'title' => 'Aplikasi Mudah Alih', 'desc' => 'Muat turun aplikasi android dan iOS untuk akses mudah di mana-mana sahaja untuk pengguna.'],
-          ['icon' => '🌐', 'title' => 'Portal Web', 'desc' => 'Dashboard komprehensif untuk pentadbiran dan pengurusan institusi.'],
+          ['icon' => '🌐', 'title' => 'Laman Web', 'desc' => 'Dashboard komprehensif untuk pentadbiran dan pengurusan institusi.'],
           ['icon' => '⏰', 'title' => 'Laporan Realtime', 'desc' => 'Jana laporan kewangan dan keahlian dengan data terkini.']
         ];
       @endphp
@@ -48,10 +48,6 @@
           <a href="/ajk/register" class="px-8 py-4 bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
             <i class="fas fa-rocket"></i>
             Daftar Sekarang
-          </a>
-          <a href="#" class="px-8 py-4 border-2 border-gray-300 text-gray-700 hover:border-yellow-500 hover:text-yellow-600 font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
-            <i class="fas fa-play-circle"></i>
-            Tonton Demo
           </a>
         </div>
       </div>

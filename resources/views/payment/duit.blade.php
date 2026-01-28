@@ -1,129 +1,58 @@
 @extends ('layouts.app')
 
 @section('content')
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'gold': {
-                            50: '#fffbeb',
-                            100: '#fef3c7',
-                            200: '#fde68a',
-                            300: '#fcd34d',
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                            700: '#b45309',
-                            800: '#92400e',
-                            900: '#78350f',
-                        }
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.5s ease-in-out',
-                        'slide-up': 'slideUp 0.5s ease-out',
-                        'pulse-slow': 'pulse 3s infinite',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideUp {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .hover-lift {
-            transition: all 0.3s ease;
-        }
-        .hover-lift:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-        .stat-card {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            border-left: 4px solid;
-        }
-        .gradient-bg {
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        }
-    </style>
-</head>
-<body class="bg-gray-50 font-sans">
-    <div class="min-h-screen flex flex-col">
-        <!-- Header -->
-        
-
+    <div class="min-h-screen bg-gray-50">
         <!-- Main Content -->
-        <main class="flex-grow container mx-auto px-4 py-8">
+        <main class="container mx-auto px-4 py-8">
             <!-- Stats Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <div class="stat-card border-gold-500 rounded-xl p-5 shadow-sm hover-lift animate-fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="stat-card border-l-4 border-gold-500 rounded-xl p-5 shadow-sm hover-lift">
                     <div class="flex justify-between items-start">
                         <div>
                             <p class="text-gray-500 text-sm font-medium">Kutipan Bulanan</p>
                             <h3 class="text-2xl font-bold text-gray-800 mt-2">RM 5,420</h3>
-                            <div class="flex items-center mt-2">
-                                <span class="text-green-500 text-sm font-medium flex items-center">
-                                    <i class="fas fa-arrow-up mr-1"></i> 12%
-                                </span>
-                                <span class="text-gray-500 text-sm ml-2">dari bulan lepas</span>
-                            </div>
                         </div>
                         <div class="w-12 h-12 bg-gold-100 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-calendar-alt text-gold-600 text-lg"></i>
+                            <svg class="w-6 h-6 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
                         </div>
                     </div>
                 </div>
                 
-                <div class="stat-card border-gray-400 rounded-xl p-5 shadow-sm hover-lift animate-fade-in" style="animation-delay: 0.1s;">
+                <div class="stat-card border-l-4 border-gray-400 rounded-xl p-5 shadow-sm hover-lift">
                     <div class="flex justify-between items-start">
                         <div>
                             <p class="text-gray-500 text-sm font-medium">Kutipan Tahunan</p>
                             <h3 class="text-2xl font-bold text-gray-800 mt-2">RM 64,800</h3>
-                            <div class="flex items-center mt-2">
-                                <span class="text-green-500 text-sm font-medium flex items-center">
-                                    <i class="fas fa-arrow-up mr-1"></i> 8%
-                                </span>
-                                <span class="text-gray-500 text-sm ml-2">dari tahun lepas</span>
-                            </div>
                         </div>
                         <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-chart-line text-gray-600 text-lg"></i>
+                            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+                            </svg>
                         </div>
                     </div>
                 </div>
                 
-                <div class="stat-card border-gold-400 rounded-xl p-5 shadow-sm hover-lift animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="stat-card border-l-4 border-gold-400 rounded-xl p-5 shadow-sm hover-lift">
                     <div class="flex justify-between items-start">
                         <div>
                             <p class="text-gray-500 text-sm font-medium">Infaq & Sumbangan</p>
                             <h3 class="text-2xl font-bold text-gray-800 mt-2">RM 12,350</h3>
-                            <div class="flex items-center mt-2">
-                                <span class="text-green-500 text-sm font-medium flex items-center">
-                                    <i class="fas fa-arrow-up mr-1"></i> 15%
-                                </span>
-                                <span class="text-gray-500 text-sm ml-2">dari tahun lepas</span>
-                            </div>
                         </div>
                         <div class="w-12 h-12 bg-gold-100 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-hand-holding-heart text-gold-600 text-lg"></i>
+                            <svg class="w-6 h-6 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
                         </div>
                     </div>
                 </div>
-                
-
             </div>
 
             <!-- Charts Section -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
                 <!-- Monthly Collection Chart -->
-                <div class="bg-white rounded-2xl shadow-sm p-6 animate-slide-up">
+                <div class="bg-white rounded-2xl shadow-sm p-6">
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-xl font-bold text-gray-800">Kutipan Bulanan</h2>
                         <div class="flex space-x-2">
@@ -137,11 +66,14 @@
                 </div>
                 
                 <!-- Collection Distribution -->
-                <div class="bg-white rounded-2xl shadow-sm p-6 animate-slide-up" style="animation-delay: 0.1s;">
+                <div class="bg-white rounded-2xl shadow-sm p-6">
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-xl font-bold text-gray-800">Taburan Kutipan</h2>
                         <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium flex items-center">
-                            <i class="fas fa-filter mr-2"></i> Filter
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                            </svg>
+                            Filter
                         </button>
                     </div>
                     <div class="h-80">
@@ -149,95 +81,10 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Recent Transactions and Members -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Recent Transactions -->
-
-                
-                <!-- Members with Transfers -->
-                <div class="bg-white rounded-2xl shadow-sm overflow-hidden animate-slide-up" style="animation-delay: 0.3s;">
-                    <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
-                        <h2 class="text-xl font-bold text-gray-800">Ahli dengan Transfer</h2>
-                        <button class="text-gold-500 hover:text-gold-600 transition-colors">
-                            <i class="fas fa-ellipsis-h"></i>
-                        </button>
-                    </div>
-                    <div class="divide-y divide-gray-100">
-                        <div class="p-4 hover:bg-gray-50 transition-colors cursor-pointer">
-                            <div class="flex justify-between items-center">
-                                <div class="flex items-center">
-                                    <div class="w-10 h-10 bg-gold-100 rounded-full flex items-center justify-center mr-3">
-                                        <span class="font-semibold text-gold-700">AH</span>
-                                    </div>
-                                    <div>
-                                        <h3 class="font-medium text-gray-800">Ahmad Hassan</h3>
-                                        <p class="text-sm text-gray-500">ahmad@example.com</p>
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <p class="font-semibold text-gray-800">RM 150.00</p>
-                                    <p class="text-sm text-gray-500">15 Okt</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="p-4 hover:bg-gray-50 transition-colors cursor-pointer">
-                            <div class="flex justify-between items-center">
-                                <div class="flex items-center">
-                                    <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3">
-                                        <span class="font-semibold text-purple-700">SM</span>
-                                    </div>
-                                    <div>
-                                        <h3 class="font-medium text-gray-800">Siti Maimunah</h3>
-                                        <p class="text-sm text-gray-500">siti@example.com</p>
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <p class="font-semibold text-gray-800">RM 200.00</p>
-                                    <p class="text-sm text-gray-500">12 Okt</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="p-4 hover:bg-gray-50 transition-colors cursor-pointer">
-                            <div class="flex justify-between items-center">
-                                <div class="flex items-center">
-                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
-                                        <span class="font-semibold text-blue-700">MJ</span>
-                                    </div>
-                                    <div>
-                                        <h3 class="font-medium text-gray-800">Mohammad Jamil</h3>
-                                        <p class="text-sm text-gray-500">mjamil@example.com</p>
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <p class="font-semibold text-gray-800">RM 100.00</p>
-                                    <p class="text-sm text-gray-500">10 Okt</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="px-6 py-4 border-t border-gray-100 text-center">
-                        <button class="text-gold-500 font-medium hover:text-gold-600 transition-colors flex items-center justify-center w-full">
-                            <i class="fas fa-users mr-2"></i> Lihat Semua Ahli
-                        </button>
-                    </div>
-                </div>
-            </div>
         </main>
-
-        <!-- Footer -->
-        <footer class="bg-white border-t border-gray-200 py-6 px-4 md:px-8 mt-8">
-            <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
-                <div class="text-gray-600 text-sm mb-4 md:mb-0">
-                    &copy; 2023 Finansia. Hak Cipta Terpelihara.
-                </div>
-                
-            </div>
-        </footer>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         // Monthly Collection Chart
         const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
@@ -346,6 +193,14 @@
             });
         });
     </script>
-</body>
-</html>
+
+    <style>
+        .hover-lift {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        }
+        .stat-card {
+            border-left: 4px solid;
+        }
+    </style>
 @endsection

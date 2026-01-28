@@ -40,6 +40,16 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        'ajk' => [
+            'driver' => 'session',
+            'provider' => 'ajks',
+        ],
+
+        'staff' => [
+            'driver' => 'session',
+            'provider' => 'staff',
+        ],
     ],
 
     /*
@@ -59,11 +69,25 @@ return [
     |
     */
 
-    'providers' => [
+        'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', App\Models\User::class),
+            'model' => App\Models\User::class,
         ],
+
+        'ajk' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Ajks::class,
+        ],
+
+        
+        'staff' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Staff::class,   // pastikan model ni ada
+        ],
+
+
+
 
         // 'users' => [
         //     'driver' => 'database',

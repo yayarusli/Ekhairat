@@ -74,7 +74,22 @@
                 <!-- Desktop Navigation -->
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="#hero" class="text-gray-700 hover:text-yellow-600 font-medium transition duration-300">Utama</a>
-                    <a href="#sahabat" class="text-gray-700 hover:text-yellow-600 font-medium transition duration-300">Sahabat</a>
+                    <div class="relative group inline-block">
+                        <a href="#sahabat" class="text-gray-700 hover:text-yellow-600 font-medium transition duration-300 flex items-center">
+                            Sahabat
+                            <!-- dropdown icon -->
+                            <svg class="w-4 h-4 ml-1 transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </a>
+
+                        <!-- dropdown menu -->
+                        <div class="absolute left-0 top-full mt-2 w-44 bg-white shadow-lg rounded-lg opacity-0 invisible 
+                                    group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                            <a href="/checkstatus" class="block px-4 py-2 hover:bg-gray-100">Status Sahabat</a>
+                        </div>
+                    </div>
+
                     <a href="#us" class="text-gray-700 hover:text-yellow-600 font-medium transition duration-300">Tentang Kami</a>
                     <a href="#kolaborasi" class="text-gray-700 hover:text-yellow-600 font-medium transition duration-300">Kolaborasi</a>
                     <a href="#pakej" class="text-gray-700 hover:text-yellow-600 font-medium transition duration-300">Pakej</a>
@@ -83,8 +98,8 @@
 
                 <!-- CTA Buttons -->
                 <div class="hidden md:flex items-center space-x-4">
-                    <a href="#" class="text-gray-700 hover:text-yellow-600 font-medium transition duration-300">Log Masuk</a>
-                    <a href="/ajk/register" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 px-4 py-2 rounded-lg font-medium transition duration-300 transform hover:scale-105">
+                    <a href="/login" class="text-gray-700 hover:text-yellow-600 font-medium transition duration-300">Log Masuk</a>
+                    <a href="/pilihan" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 px-4 py-2 rounded-lg font-medium transition duration-300 transform hover:scale-105">
                         Daftar Akaun
                     </a>
                 </div>
@@ -313,68 +328,68 @@
 
 
     {{-- Footer --}}
-    <footer id="footer" class="bg-gray-900 text-white pt-16 pb-8">
-
-        <div class="max-w-7xl mx-auto px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Company Info -->
-                <div class="lg:col-span-2">
-                    <h3 class="text-2xl font-bold mb-4">DJariah</h3>
-                    <p class="text-gray-300 mb-6 max-w-md">
-                        Platform digital khairat yang memudahkan pengurusan dana kematian dengan efisien, selamat dan telus.
-                    </p>
-                    <div class="flex space-x-4">
-                        @foreach(['facebook-f', 'twitter', 'instagram', 'whatsapp'] as $social)
-                        <a href="#" class="bg-gray-800 hover:bg-yellow-500 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
-                            <i class="fab fa-{{ $social }}"></i>
-                        </a>
-                        @endforeach
+           <footer id="footer" class="bg-gray-900 text-white pt-12 pb-6">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Company Info -->
+            <div class="md:col-span-2">
+                <h3 class="text-xl font-bold mb-4">DJariah</h3>
+                <p class="text-gray-300 mb-6 max-w-lg">
+                    Platform digital khairat yang memudahkan pengurusan dana kematian dengan efisien, selamat dan telus.
+                </p>
+                <div class="flex space-x-6 mt-6">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-6 h-6 bg-djariah-100 rounded flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-djariah-600 text-xs"></i>
+                        </div>
+                        <span class="text-gray-400 text-sm">Selamat</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-6 h-6 bg-djariah-100 rounded flex items-center justify-center">
+                            <i class="fas fa-bolt text-djariah-600 text-xs"></i>
+                        </div>
+                        <span class="text-gray-400 text-sm">Pantas</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-6 h-6 bg-djariah-100 rounded flex items-center justify-center">
+                            <i class="fas fa-mobile-alt text-djariah-600 text-xs"></i>
+                        </div>
+                        <span class="text-gray-400 text-sm">Mudah Alih</span>
                     </div>
                 </div>
-
-                <!-- Quick Links -->
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Pautan Pantas</h4>
-                    <ul class="space-y-2">
-                        @foreach(['Laman Utama', 'Tentang Kami', 'Pakej & Harga', 'Blog', 'Hubungi Kami'] as $link)
-                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition duration-300">{{ $link }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-
-                <!-- Contact Info -->
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Hubungi Kami</h4>
-                    <ul class="space-y-3">
-                        <li class="flex items-start">
-                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-yellow-400"></i>
-                            <span class="text-gray-300">Kuala Lumpur, Malaysia</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fas fa-phone mt-1 mr-3 text-yellow-400"></i>
-                            <span class="text-gray-300">+60 16-210 6434</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fas fa-envelope mt-1 mr-3 text-yellow-400"></i>
-                            <span class="text-gray-300">hello@djariah.com</span>
-                        </li>
-                    </ul>
-                </div>
             </div>
 
-            <!-- Bottom Bar -->
-            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-                <p class="text-gray-400 text-sm">
-                    &copy; 2024 DJariah. Hak Cipta Terpelihara.
-                </p>
-                <div class="flex space-x-6 mt-4 md:mt-0">
-                     <p class="text-gray-400 text-sm">
-                    Web Ini Di Sediakan Oleh DasarJati Sdn. Bhd.
-                </p>
-                </div>
+            <!-- Contact Info -->
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Hubungi Kami</h4>
+                <ul class="space-y-3">
+                    <li class="flex items-center">
+                        <i class="fas fa-map-marker-alt mr-3 text-yellow-400 text-sm"></i>
+                        <span class="text-gray-300 text-sm">Kuala Lumpur, Malaysia</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-phone mr-3 text-yellow-400 text-sm"></i>
+                        <span class="text-gray-300 text-sm">+60 16-210 6434</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-envelope mr-3 text-yellow-400 text-sm"></i>
+                        <span class="text-gray-300 text-sm">hello@djariah.com</span>
+                    </li>
+                </ul>
             </div>
         </div>
-    </footer>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-800 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 text-sm mb-3 md:mb-0">
+                &copy; 2024 DJariah. Hak Cipta Terpelihara.
+            </p>
+            <p class="text-gray-400 text-sm">
+                Web Ini Di Sediakan Oleh DasarJati Sdn. Bhd.
+            </p>
+        </div>
+    </div>
+</footer>
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
